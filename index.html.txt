@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dr. [Tu Nombre] | Abogada</title>
+  <style>
+    :root {
+      --primary: #0a2540;     /* Azul profundo elegante */
+      --dark: #1a1a1a;
+      --gray: #555;
+      --light: #f8f9fa;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      line-height: 1.7;
+      color: var(--dark);
+      background-color: #ffffff;
+    }
+
+    header {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background: rgba(255,255,255,0.95);
+      backdrop-filter: blur(10px);
+      z-index: 1000;
+      border-bottom: 1px solid #eee;
+    }
+
+    nav {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 1.2rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--primary);
+      text-decoration: none;
+    }
+
+    .nav-links a {
+      margin-left: 2.5rem;
+      text-decoration: none;
+      color: var(--dark);
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+
+    .nav-links a:hover {
+      color: var(--primary);
+    }
+
+    .hero {
+      height: 100vh;
+      min-height: 700px;
+      background: linear-gradient(rgba(10, 37, 64, 0.75), rgba(10, 37, 64, 0.75)), url('https://images.unsplash.com/photo-1589829545856-d10d557cf95f?ixlib=rb-4.0.3&auto=format&fit=crop&q=80') center/cover no-repeat;
+      display: flex;
+      align-items: center;
+      color: white;
+      text-align: center;
+    }
+
+    .hero-content {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    .hero h1 {
+      font-size: 3.2rem;
+      margin-bottom: 1rem;
+      font-weight: 700;
+    }
+
+    .hero p {
+      font-size: 1.35rem;
+      margin-bottom: 2.5rem;
+      opacity: 0.95;
+    }
+
+    .btn {
+      display: inline-block;
+      background: var(--primary);
+      color: white;
+      padding: 14px 36px;
+      border-radius: 4px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: all 0.3s;
+    }
+
+    .btn:hover {
+      background: #1e3a5f;
+      transform: translateY(-3px);
+    }
+
+    section {
+      padding: 100px 0;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding-left: 2rem;
+      padding-right: 2rem;
+    }
+
+    h2 {
+      font-size: 2.4rem;
+      color: var(--primary);
+      margin-bottom: 2.5rem;
+      text-align: center;
+    }
+
+    .about p {
+      font-size: 1.15rem;
+      max-width: 800px;
+      margin: 0 auto 2rem;
+      text-align: center;
+      color: var(--gray);
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 2.5rem;
+    }
+
+    .service-card {
+      background: white;
+      padding: 2.5rem 2rem;
+      border: 1px solid #eee;
+      border-radius: 6px;
+      transition: all 0.3s;
+    }
+
+    .service-card:hover {
+      border-color: var(--primary);
+      transform: translateY(-8px);
+      box-shadow: 0 15px 30px rgba(0,0,0,0.05);
+    }
+
+    .service-card h3 {
+      color: var(--primary);
+      margin-bottom: 1rem;
+    }
+
+    .experience {
+      background: #f8f9fa;
+    }
+
+    .footer {
+      background: var(--dark);
+      color: white;
+      text-align: center;
+      padding: 3rem 2rem;
+    }
+
+    .footer a {
+      color: #aaa;
+      text-decoration: none;
+    }
+
+    .cta-final {
+      text-align: center;
+      background: var(--primary);
+      color: white;
+      padding: 4rem 2rem;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <nav>
+      <a href="#" class="logo">[Tu Apellido]</a>
+      <div class="nav-links">
+        <a href="#sobre-mi">Sobre mí</a>
+        <a href="#areas">Áreas de práctica</a>
+        <a href="#experiencia">Experiencia</a>
+        <a href="#contacto">Contacto</a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-content">
+      <h1>Defiendo tus derechos<br>con estrategia y dedicación</h1>
+      <p>Abogada especializada en [tu principal área, ej: Derecho Civil • Familia • Laboral • Penal]</p>
+      <a href="https://wa.me/549XXXXXXXXX" class="btn" target="_blank">Solicitar asesoramiento</a>
+    </div>
+  </section>
+
+  <!-- Sobre mí -->
+  <section id="sobre-mi" class="about">
+    <h2>Sobre mí</h2>
+    <p>
+      Soy [Tu Nombre Completo], abogada recibida en la Universidad [Nombre] con más de [X] años de experiencia. 
+      Mi práctica se centra en brindar soluciones jurídicas claras, eficientes y personalizadas a particulares y empresas.
+    </p>
+    <p>
+      Mi compromiso es acompañarte en cada paso con transparencia, rigor técnico y una atención cercana.
+    </p>
+  </section>
+
+  <!-- Áreas de práctica -->
+  <section id="areas">
+    <h2>Áreas de práctica</h2>
+    <div class="services-grid">
+      <div class="service-card">
+        <h3>Derecho de Familia</h3>
+        <p>Divorcios, alimentos, tenencia, régimen de comunicación, adopciones y sucesiones.</p>
+      </div>
+      <div class="service-card">
+        <h3>Derecho Civil y Contractual</h3>
+        <p>Redacción y revisión de contratos, reclamos por incumplimiento, responsabilidad civil y daños.</p>
+      </div>
+      <div class="service-card">
+        <h3>Derecho Laboral</h3>
+        <p>Despidos, indemnizaciones, accidentes laborales y reclamos ante la justicia laboral.</p>
+      </div>
+      <!-- Agrega más tarjetas según tus especialidades -->
+    </div>
+  </section>
+
+  <!-- Experiencia -->
+  <section id="experiencia" class="experience">
+    <h2>Experiencia y formación</h2>
+    <p style="text-align:center; max-width:700px; margin:0 auto 3rem;">
+      • Abogada – [Estudio o tu nombre] (año - actualidad)<br>
+      • Especialista en [área] – Universidad [Nombre]<br>
+      • Cursos / Posgrados en [temas relevantes]<br>
+      • Miembro del Colegio de Abogados de [Provincia]
+    </p>
+  </section>
+
+  <!-- CTA Final -->
+  <section class="cta-final">
+    <h2 style="color:white; margin-bottom:1rem;">¿Necesitás asesoramiento jurídico?</h2>
+    <p style="font-size:1.2rem; opacity:0.9; margin-bottom:2rem;">Respondemos con rapidez y discreción.</p>
+    <a href="https://wa.me/549XXXXXXXXX" class="btn" style="background:white; color:var(--primary);" target="_blank">
+      Hablar por WhatsApp
+    </a>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p><strong>[Tu Nombre Completo]</strong> — Abogada</p

@@ -1,0 +1,916 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ESTUDIO JURÍDICO FUENTES & ASOCIADOS | Abogados</title>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  
+  <!-- Font Awesome for Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  
+  <style>
+    :root {
+      --primary: #C8A26A;
+      --primary-light: #E5C78A;
+      --accent: #C8A26A;
+      --accent-hover: #E5C78A;
+      --dark: #0D0D0D;
+      --gray: #6A4A2F;
+      --light-gray: #3B2A1E;
+      --light: #D9D9D9;
+      --white: #FFFFFF;
+      --transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      
+      /* Theme variables */
+      --bg-body: #0D0D0D;
+      --bg-section: #3B2A1E;
+      --bg-card: #0D0D0D;
+      --text-main: #FFFFFF;
+      --text-muted: #D9D9D9;
+      --nav-bg: transparent;
+      --nav-text: #FFFFFF;
+      --nav-border: transparent;
+      --footer-bg: #0D0D0D;
+    }
+
+    body.dark-mode {
+      --bg-body: #0D0D0D;
+      --bg-section: #3B2A1E;
+      --bg-card: #0D0D0D;
+      --text-main: #FFFFFF;
+      --text-muted: #D9D9D9;
+      --light-gray: #3B2A1E;
+      --nav-text: #FFFFFF;
+      --primary: #C8A26A;
+      --footer-bg: #0D0D0D;
+    }
+
+    header.scrolled {
+      --nav-bg: rgba(13, 13, 13, 0.95);
+      --nav-text: #FFFFFF;
+      --nav-border: rgba(200, 162, 106, 0.2);
+    }
+
+    body.dark-mode header.scrolled {
+      --nav-bg: rgba(13, 13, 13, 0.95);
+      --nav-text: #FFFFFF;
+      --nav-border: rgba(200, 162, 106, 0.2);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      line-height: 1.7;
+      color: var(--text-main);
+      background-color: var(--bg-body);
+      overflow-x: hidden;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: 'Playfair Display', serif;
+      color: var(--primary);
+    }
+
+    /* Header & Navigation */
+    header {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background: var(--nav-bg);
+      backdrop-filter: blur(0px);
+      z-index: 1000;
+      border-bottom: 1px solid var(--nav-border);
+      transition: var(--transition);
+      padding: 0.5rem 0;
+    }
+
+    header.scrolled {
+      backdrop-filter: blur(12px);
+      padding: 0.2rem 0;
+    }
+
+    nav {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 1.2rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo img {
+      height: 75px; /* Enlarge logo */
+      width: auto;
+      display: block;
+      transition: var(--transition);
+      filter: drop-shadow(0 2px 4px rgba(0,0,0,0.1));
+    }
+
+    .logo:hover img {
+      transform: scale(1.05);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--nav-text);
+      font-weight: 500;
+      font-size: 0.95rem;
+      transition: var(--transition);
+      position: relative;
+    }
+
+    .theme-toggle {
+      background: transparent;
+      border: 1px solid var(--nav-text);
+      color: var(--nav-text);
+      width: 35px;
+      height: 35px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: var(--transition);
+      margin-left: 1rem;
+    }
+
+    .theme-toggle:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: white;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      width: 0;
+      height: 2px;
+      bottom: -4px;
+      left: 0;
+      background-color: var(--accent);
+      transition: var(--transition);
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    /* Hero Section */
+    .hero {
+      height: 100vh;
+      min-height: 700px;
+      background: linear-gradient(to right, rgba(13, 13, 13, 0.9), rgba(59, 42, 30, 0.7)), url('fondo-hero.jpg') center/cover no-repeat;
+      background-attachment: fixed;
+      display: flex;
+      align-items: center;
+      color: var(--white);
+      position: relative;
+    }
+
+    .hero-content {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 2rem;
+      width: 100%;
+      animation: fadeIn 1s ease-out;
+    }
+
+    .hero-subtitle {
+      font-size: 1rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--accent);
+      margin-bottom: 1rem;
+      display: block;
+      font-weight: 600;
+    }
+
+    .hero h1 {
+      font-size: 4rem;
+      margin-bottom: 1.5rem;
+      font-weight: 700;
+      line-height: 1.2;
+      color: var(--white);
+      max-width: 800px;
+    }
+
+    .hero p {
+      font-size: 1.2rem;
+      margin-bottom: 3rem;
+      opacity: 0.9;
+      max-width: 600px;
+      font-weight: 300;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--accent);
+      color: var(--white);
+      padding: 16px 36px;
+      border-radius: 4px;
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 1rem;
+      letter-spacing: 0.5px;
+      transition: var(--transition);
+      border: 1px solid var(--accent);
+    }
+
+    .btn:hover {
+      background: transparent;
+      transform: translateY(-3px);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    }
+
+    .btn-outline {
+      background: transparent;
+      border-color: var(--white);
+      margin-left: 1rem;
+    }
+
+    .btn-outline:hover {
+      background: var(--white);
+      color: var(--primary);
+    }
+
+    /* Sections */
+    section {
+      padding: 100px 0;
+      position: relative;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 4rem;
+    }
+
+    .section-header h2 {
+      font-size: 2.8rem;
+      margin-bottom: 1rem;
+      position: relative;
+      display: inline-block;
+    }
+
+    .section-header h2::after {
+      content: '';
+      position: absolute;
+      width: 60px;
+      height: 3px;
+      background: var(--accent);
+      bottom: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    /* About Section */
+    .about {
+      background-color: var(--bg-section);
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+
+    .about-text p {
+      font-size: 1.1rem;
+      color: var(--text-muted);
+      margin-bottom: 1.5rem;
+    }
+
+    .about-image {
+      position: relative;
+    }
+
+    .about-image img {
+      width: 100%;
+      height: 500px; /* Fixed height for consistency */
+      object-fit: cover; /* Ensures image fills frame without distortion */
+      object-position: center;
+      border-radius: 12px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+      display: block;
+    }
+
+    .about-image::before {
+      content: '';
+      position: absolute;
+      top: -20px;
+      left: -20px;
+      right: 20px;
+      bottom: 20px;
+      border: 2px solid var(--accent);
+      border-radius: 12px;
+      z-index: -1;
+    }
+
+    /* Services Section */
+    .services {
+      background-color: var(--bg-body);
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 2.5rem;
+    }
+
+    .service-card {
+      background: var(--bg-card);
+      padding: 3rem 2rem;
+      border-radius: 8px;
+      transition: var(--transition);
+      box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+      border: 1px solid var(--light-gray);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .service-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background: var(--accent);
+      transform: scaleX(0);
+      transition: var(--transition);
+      transform-origin: left;
+    }
+
+    .service-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+    }
+
+    .service-card:hover::before {
+      transform: scaleX(1);
+    }
+
+    .service-icon {
+      font-size: 2.5rem;
+      color: var(--accent);
+      margin-bottom: 1.5rem;
+      display: inline-block;
+    }
+
+    .service-card h3 {
+      font-size: 1.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .service-card p {
+      color: var(--text-muted);
+    }
+
+    /* Experience Section */
+    .experience {
+      background-color: var(--bg-body);
+      color: var(--white);
+    }
+
+    .experience .section-header h2 {
+      color: var(--white);
+    }
+
+    .timeline {
+      max-width: 800px;
+      margin: 0 auto;
+      position: relative;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 20px;
+      height: 100%;
+      width: 2px;
+      background: rgba(255,255,255,0.2);
+    }
+
+    .timeline-item {
+      padding-left: 60px;
+      position: relative;
+      margin-bottom: 3rem;
+    }
+
+    .timeline-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: 14px;
+      top: 5px;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 4px var(--primary);
+    }
+
+    .timeline-date {
+      color: var(--accent);
+      font-weight: 600;
+      font-size: 0.9rem;
+      letter-spacing: 1px;
+      margin-bottom: 0.5rem;
+    }
+
+    .timeline-content h3 {
+      color: var(--white);
+      font-family: 'Inter', sans-serif;
+      font-size: 1.2rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .timeline-content p {
+      color: rgba(255,255,255,0.8);
+    }
+
+    /* CTA Section */
+    .cta {
+      background: linear-gradient(to right, var(--primary), var(--primary-light));
+      color: var(--white);
+      text-align: center;
+      padding: 6rem 2rem;
+    }
+
+    .cta h2 {
+      color: var(--white);
+      font-size: 2.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .cta p {
+      font-size: 1.2rem;
+      opacity: 0.9;
+      margin-bottom: 2.5rem;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .cta .btn {
+      background: var(--white);
+      color: var(--primary);
+      border-color: var(--white);
+    }
+
+    .cta .btn:hover {
+      background: transparent;
+      color: var(--white);
+    }
+
+    /* Footer */
+    footer {
+      background-color: var(--footer-bg);
+      color: var(--light-gray);
+      padding: 4rem 2rem 2rem;
+      transition: background-color 0.3s ease;
+    }
+
+    .footer-content {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      margin-bottom: 3rem;
+    }
+
+    .footer-col h3 {
+      color: var(--white);
+      margin-bottom: 1.5rem;
+    }
+
+    .footer-col p {
+      color: var(--text-muted);
+      margin-bottom: 0.8rem;
+    }
+
+    .footer-bottom {
+      text-align: center;
+      padding-top: 2rem;
+      border-top: 1px solid rgba(255,255,255,0.1);
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    /* Floating WhatsApp Button */
+    .floating-whatsapp {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      background-color: #25D366;
+      color: white;
+      padding: 12px 20px;
+      border-radius: 50px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      font-weight: 600;
+      box-shadow: 0 4px 15px rgba(37, 211, 102, 0.4);
+      z-index: 1000;
+      transition: var(--transition);
+    }
+    
+    .floating-whatsapp:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 6px 20px rgba(37, 211, 102, 0.6);
+      color: white;
+    }
+
+    .floating-whatsapp svg {
+      width: 24px;
+      height: 24px;
+      fill: currentColor;
+    }
+
+    /* Animations */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Scroll Reveal Animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Decorative Background Accents */
+    .bg-accent {
+      position: absolute;
+      width: 300px;
+      height: 300px;
+      border-radius: 50%;
+      background: radial-gradient(circle, var(--accent) 0%, transparent 70%);
+      opacity: 0.05;
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    .bg-accent-1 { top: 10%; left: -5%; }
+    .bg-accent-2 { bottom: 10%; right: -5%; }
+
+    body.dark-mode .bg-accent {
+      opacity: 0.1;
+    }
+
+    /* Social Icons Animation */
+    .social-links {
+      display: flex;
+      gap: 1.5rem;
+      margin-top: 1.5rem;
+    }
+
+    .social-icon {
+      width: 45px;
+      height: 45px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      text-decoration: none;
+      font-size: 1.2rem;
+      transition: var(--transition);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .social-icon:hover {
+      background: var(--accent);
+      transform: translateY(-5px) rotate(8deg);
+      color: white;
+      box-shadow: 0 10px 20px rgba(197, 164, 126, 0.4);
+    }
+
+    .social-icon.fb:hover { background: #1877F2; }
+    .social-icon.ig:hover { background: linear-gradient(45deg, #f09433 0%,#e6683c 25%,#dc2743 50%,#cc2366 75%,#bc1888 100%); }
+
+    /* Preloader Styles */
+    #preloader {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: var(--bg-body);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 10000;
+      transition: opacity 0.6s ease-out, visibility 0.6s;
+    }
+
+    .preloader-logo {
+      height: 200px;
+      width: auto;
+      animation: pulseLogo 2s infinite ease-in-out;
+    }
+
+    @keyframes pulseLogo {
+      0%, 100% { transform: scale(1); opacity: 0.8; }
+      50% { transform: scale(1.1); opacity: 1; filter: drop-shadow(0 0 15px var(--accent)); }
+    }
+
+    #preloader.fade-out {
+      opacity: 0;
+      visibility: hidden;
+    }
+
+    /* Service Card Staggered Animation */
+    .services-grid .service-card:nth-child(1) { transition-delay: 0.1s; }
+    .services-grid .service-card:nth-child(2) { transition-delay: 0.2s; }
+    .services-grid .service-card:nth-child(3) { transition-delay: 0.3s; }
+    .services-grid .service-card:nth-child(4) { transition-delay: 0.4s; }
+    .services-grid .service-card:nth-child(5) { transition-delay: 0.5s; }
+
+    /* Responsive */
+    @media (max-width: 992px) {
+      .hero h1 { font-size: 3rem; }
+      .about-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .hero h1 { font-size: 2.5rem; }
+      .hero p { font-size: 1.1rem; }
+      .section-header h2 { font-size: 2.2rem; }
+      .footer-content { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Preloader -->
+  <div id="preloader">
+    <img src="NUEVO LOGO.png" alt="Cargando..." class="preloader-logo">
+  </div>
+
+  <div class="bg-accent bg-accent-1"></div>
+  <div class="bg-accent bg-accent-2"></div>
+
+  <!-- Header -->
+  <header>
+    <nav>
+      <a href="#" class="logo">
+        <img src="NUEVO LOGO.png" alt="Estudio Jurídico Fuentes & Asociados Logo">
+      </a>
+      <div class="nav-links">
+        <a href="#sobre-mi">Sobre mí</a>
+        <a href="#areas">Áreas de práctica</a>
+        <a href="#experiencia">Experiencia</a>
+        <a href="#contacto">Contacto</a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-content">
+      <span class="hero-subtitle">Excelencia y Compromiso</span>
+      <h1>ESTUDIO JURÍDICO<br>FUENTES & ASOCIADOS</h1>
+      <p>Defendiendo tus derechos con estrategia, integridad y dedicación absoluta.</p>
+      <div>
+        <a href="#contacto" class="btn">Solicitar Asesoramiento</a>
+        <a href="#areas" class="btn btn-outline">Conocer Más</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sobre Mí Section -->
+  <section id="sobre-mi" class="about">
+    <div class="container reveal">
+      <div class="about-grid">
+        <div class="about-image">
+          <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Dra. Gabriela Fuentes en su oficina">
+        </div>
+        <div class="about-text">
+          <div class="section-header" style="text-align: left; margin-bottom: 2rem;">
+            <h2>Sobre Mí</h2>
+          </div>
+          <p>
+            Soy la <strong>Dra. Gabriela Fuentes</strong>, abogada egresada con honores, dedicada a proporcionar asesoramiento jurídico de excelencia. Mi objetivo principal es acercar la justicia a mis clientes mediante un trato humano, empático y profesional.
+          </p>
+          <p>
+            Entiendo que cada caso es único y requiere una estrategia legal a medida. Por ello, me comprometo a acompañarte en cada etapa del proceso, garantizando transparencia, rigor técnico y la máxima confidencialidad.
+          </p>
+          <p>
+            Cuento con una amplia trayectoria en resolución de conflictos, tanto en instancias de mediación como en litigios complejos, buscando siempre el resultado más favorable para tus intereses.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Áreas de Práctica Section -->
+  <section id="areas" class="services">
+    <div class="container reveal">
+      <div class="section-header">
+        <h2>Áreas de Práctica</h2>
+        <p style="color: var(--gray); max-width: 600px; margin: 1rem auto 0;">Especialización y experiencia para brindarte la mejor defensa en las siguientes ramas del derecho.</p>
+      </div>
+      <div class="services-grid">
+        <div class="service-card">
+          <div class="service-icon"><i class="fas fa-briefcase"></i></div>
+          <h3>Derecho Laboral</h3>
+          <p>Especialistas en la defensa de los derechos del trabajador. Abordamos despidos injustificados, empleo no registrado (trabajo en negro), reclamos administrativos y judiciales. Gestión integral de indemnizaciones por accidentes de trabajo y representación ante la A.R.T.</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon"><i class="fas fa-home"></i></div>
+          <h3>Derecho Real y Sucesiones</h3>
+          <p>Brindamos seguridad jurídica sobre su patrimonio. Expertos en juicios de desalojo, procesos de prescripción adquisitiva (usucapión) para regularizar inmuebles, y tramitación ágil de sucesiones, protegiendo el legado familiar.</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon"><i class="fas fa-users"></i></div>
+          <h3>Derecho de Familia</h3>
+          <p>Acompañamiento profesional en momentos sensibles. Gestión de juicios por alimentos, procesos de filiación, cuidado personal y regímenes comunicacionales. Expertos en divorcios con un enfoque humano y estratégico.</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon"><i class="fas fa-user-clock"></i></div>
+          <h3>Derecho Previsional</h3>
+          <p>Aseguramos su futuro. Asesoramiento y gestión de trámites para jubilaciones ordinarias, pensiones por fallecimiento, retiros por invalidez y reajustes de haberes ante ANSES, garantizando sus derechos.</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon"><i class="fas fa-gavel"></i></div>
+          <h3>Causas Penales</h3>
+          <p>Defensa técnica de excelencia. Brindamos asesoramiento integral en materia penal, asistencia en indagatorias, excarcelaciones, representación de querellantes y seguimiento minucioso de causas judiciales.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Experiencia Section -->
+  <section id="experience" class="experience">
+    <div class="container reveal">
+      <div class="section-header">
+        <h2>Trayectoria y Formación</h2>
+      </div>
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-date">ACTUALIDAD</div>
+          <div class="timeline-content">
+            <h3>Titular del Estudio Jurídico Gabriela Fuentes</h3>
+            <p>Dirección y gestión de casos complejos en fueros civil, laboral y de familia. Asesoramiento a particulares y empresas.</p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-date">FORMACIÓN CONTINUA</div>
+          <div class="timeline-content">
+            <h3>Posgrados y Especializaciones</h3>
+            <p>Especialización en Derecho de Familia y Daños. Actualización constante en nuevas normativas y jurisprudencia.</p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-date">MEMBRESÍAS</div>
+          <div class="timeline-content">
+            <h3>Colegio Público de Abogados</h3>
+            <p>Miembro activo del Colegio Público de Abogados, matriculada y habilitada para el ejercicio profesional de la abogacía.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA / Contacto Section -->
+  <section id="contacto" class="cta">
+    <div class="container reveal">
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 3rem; align-items: center; text-align: left;">
+        <div>
+          <h2 style="text-align: left; color: white;">¿Necesitás asesoramiento legal?</h2>
+          <p style="margin-left: 0; text-align: left;">No dejes que tus problemas legales avancen sin la defensa adecuada. Contactame hoy mismo para analizar tu caso y trazar la mejor estrategia.</p>
+          <a href="https://wa.me/5493794588048" class="btn" target="_blank" rel="noopener noreferrer" style="background: white; color: var(--primary);">
+            Contactar por WhatsApp
+          </a>
+        </div>
+        <div style="border-radius: 12px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.3); height: 350px;">
+          <iframe 
+            src="https://maps.google.com/maps?q=Peru%20252,%20Corrientes,%20Argentina&t=&z=15&ie=UTF8&iwloc=&output=embed" 
+            width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+          </iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container" style="text-align: center; margin-bottom: 3.5rem;">
+      <img src="NUEVO LOGO.png" alt="Logo" style="height: 350px; width: auto; filter: brightness(0) invert(1); opacity: 0.95; margin: 0 auto;">
+    </div>
+    <div class="footer-content">
+      <div class="footer-col">
+        <h3>FUENTES & ASOCIADOS</h3>
+        <p>Estudio Jurídico Integral</p>
+        <p>Defendiendo tus derechos con integridad, profesionalismo y dedicación exclusiva.</p>
+      </div>
+      <div class="footer-col">
+        <h3>Contacto</h3>
+        <p>📍 Peru 252 5A, Corrientes, Argentina</p>
+        <p>📞 Turnos al: 379 - 4588048</p>
+        <p>✉️ dragabrielafuentes@hotmail.com</p>
+        <div class="social-links">
+          <a href="#" class="social-icon fb" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" class="social-icon ig" title="Instagram"><i class="fab fa-instagram"></i></a>
+          <a href="https://wa.me/5493794588048" class="social-icon wa" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 Estudio Jurídico Fuentes & Asociados - Todos los derechos reservados.</p>
+    </div>
+  </footer>
+
+  <!-- Floating WhatsApp Button -->
+  <a href="https://wa.me/5493794588048" class="floating-whatsapp" target="_blank" rel="noopener noreferrer">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--!Font Awesome Free 6.5.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2024 Fonticons, Inc.--><path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7 .9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/></svg>
+    ATENCIÓN AL PÚBLICO
+  </a>
+
+  <!-- Floating Developer Watermark -->
+  <div style="position: fixed; bottom: 15px; left: 15px; font-size: 0.6rem; color: var(--text-muted); opacity: 0.8; z-index: 999; pointer-events: none; font-family: sans-serif; letter-spacing: 0.5px; background: rgba(255, 255, 255, 0.05); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); padding: 6px 15px; border-radius: 30px; border: 1px solid rgba(255, 255, 255, 0.1); box-shadow: 0 5px 15px rgba(0,0,0,0.05); display: flex; align-items: center; white-space: nowrap;">
+    DERECHO DE AUTOR: MTZ PROGRAMADOR WEB - CONTACTO: ale.mcap1234@gmai.com
+  </div>
+
+  <!-- JavaScript for scroll effect and dark mode -->
+  <script>
+    // Header scroll effect
+    const header = document.querySelector('header');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 50) {
+        header.classList.add('scrolled');
+      } else {
+        header.classList.remove('scrolled');
+      }
+    });
+
+
+
+    // Intersection Observer for scroll reveal
+    const revealElements = document.querySelectorAll('.reveal');
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('active');
+        }
+      });
+    }, { threshold: 0.1 });
+
+    revealElements.forEach(el => revealObserver.observe(el));
+
+    // Preloader Logic
+    window.addEventListener('load', () => {
+      const preloader = document.getElementById('preloader');
+      setTimeout(() => {
+        preloader.classList.add('fade-out');
+      }, 1000); // Artificial delay for aesthetic effect
+    });
+  </script>
+
+</body>
+</html>
